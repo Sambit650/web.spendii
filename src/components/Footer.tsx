@@ -3,6 +3,9 @@ import Link from 'next/link';
 import { Heart } from 'lucide-react';
 import { asset } from '@/lib/asset';
 
+// Set at build time by the deploy workflow from the release tag; empty locally.
+const appVersion = process.env.NEXT_PUBLIC_APP_VERSION;
+
 export function Footer() {
   return (
     <footer className="border-t py-12" style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}>
@@ -55,6 +58,7 @@ export function Footer() {
           </p>
           <p className="text-xs" style={{ color: 'var(--color-muted)' }}>
             &copy; {new Date().getFullYear()} Spendii. All rights reserved.
+            {appVersion && <span className="ml-2 opacity-70">v{appVersion}</span>}
           </p>
         </div>
       </div>

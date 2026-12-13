@@ -1,9 +1,23 @@
 name: Deploy to GitHub Pages
 
+# The site is deployed from releases, not from every push to main.
+# - The Release workflow calls this after it publishes a release.
+# - Run it by hand to redeploy a release: give a tag such as v1.2.0, or leave
+#   it empty for the latest release.
+
 on:
-  push:
-    branches: [main]
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to deploy
+        type: string
+        required: true
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to deploy, e.g. v1.2.0. Leave empty for the latest release.
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -17,28 +31,57 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Pick the release to deploy
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release view --json tagName --jq .tagName) || {
+              echo "::error::There is no release yet. Run the Release workflow first."
+              exit 1
+            }
+          fi
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$TAG' is not a release tag like v1.2.0."
+            exit 1
+          fi
+          echo "Deploying $TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      # Actions are pinned to full commit SHAs to prevent supply-chain tampering.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: refs/tags/${{ steps.release.outputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Build static site
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
         run: |
           REPO="${GITHUB_REPOSITORY#*/}"
           if [[ "$REPO" == *.github.io ]]; then export BASE_PATH=""; else export BASE_PATH="/$REPO"; fi
+          export NEXT_PUBLIC_APP_VERSION="${TAG#v}"
           npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: out
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
