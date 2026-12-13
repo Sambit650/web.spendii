@@ -39,7 +39,7 @@ export function Hero() {
         <div className="flex-shrink-0 animate-float">
           <PhoneMockup
             src="/screens/home.png"
-            alt="Spendii Home dashboard showing money left this month and recent payments"
+            alt="Spendii Home dashboard showing total spent this month, insights and quick links to reports, trends, loans, subscriptions, savings and nearby buys"
             priority
             className="w-[240px] sm:w-[270px] lg:w-[300px]"
           />
