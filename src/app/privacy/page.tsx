@@ -2,14 +2,29 @@ import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { GradientBlob } from '@/components/GradientBlob';
-import { Shield, Smartphone, EyeOff, Cloud, Database, Ban, Baby, RefreshCw, Mail } from 'lucide-react';
+import { Shield, Smartphone, MapPin, EyeOff, Cloud, Database, Ban, Baby, RefreshCw, Mail } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy - Spendii',
-  description: 'Learn how Spendii protects your privacy. All data stays on your device.',
+  description: 'Learn how Spendii protects your privacy. Your data stays on your device unless you turn on iCloud sync.',
 };
 
-const sections = [
+function LocationPoint({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full mt-2" style={{ background: 'var(--color-accent)' }} />
+      <span>{children}</span>
+    </li>
+  );
+}
+
+const sections: {
+  id?: string;
+  icon: typeof Shield;
+  title: string;
+  content: React.ReactNode;
+  accent: string;
+}[] = [
   {
     icon: Shield,
     title: 'Data We Collect',
@@ -33,13 +48,40 @@ const sections = [
           <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full mt-2" style={{ background: 'var(--color-primary)' }} />
           <span><strong className="text-white">Transaction data</strong> (amounts, recipients, dates) is stored locally using SwiftData in your device&apos;s App Group container.</span>
         </li>
-        <li className="flex gap-3">
-          <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full mt-2" style={{ background: 'var(--color-primary)' }} />
-          <span><strong className="text-white">Location data</strong> (if permitted) is stored locally and never transmitted externally.</span>
-        </li>
       </ul>
     ),
     accent: 'var(--color-secondary)',
+  },
+  {
+    id: 'location',
+    icon: MapPin,
+    title: 'Location (Spending Map & Nearby Buys)',
+    content: (
+      <ul className="space-y-3">
+        <LocationPoint>
+          <strong className="text-white">Optional.</strong> Spendii only asks for your location when you use Spending Map or Nearby Buys. Everything else works without it.
+        </LocationPoint>
+        <LocationPoint>
+          <strong className="text-white">Spending Map:</strong> when you add a payment manually with location on, Spendii saves where you were and a place name with that payment.
+        </LocationPoint>
+        <LocationPoint>
+          <strong className="text-white">Nearby Buys:</strong> Spendii saves the stores you pin. iOS region monitoring watches up to 20 of them and wakes Spendii when you get close. There is no constant GPS tracking, and Spendii doesn&apos;t keep a history of where you&apos;ve been.
+        </LocationPoint>
+        <LocationPoint>
+          <strong className="text-white">&ldquo;Always&rdquo; or &ldquo;While Using&rdquo;:</strong> with Always, iOS can wake Spendii near a pinned store and remind you even when the app is closed. With While Using, reminders only work while the app is open.
+        </LocationPoint>
+        <LocationPoint>
+          <strong className="text-white">Never uploaded by Spendii.</strong> We have no servers and never receive your location. To show a place name, and when you search for a store or drop a pin, Spendii uses Apple Maps, which handles those requests under Apple&apos;s privacy policy.
+        </LocationPoint>
+        <LocationPoint>
+          Saved places are stored with the rest of your Spendii data: on your device, and in your iCloud account only if you turn on iCloud sync.
+        </LocationPoint>
+        <LocationPoint>
+          <strong className="text-white">Turn it off any time</strong> in iPhone Settings &rarr; Spendii &rarr; Location. Places you already saved stay until you edit or delete them.
+        </LocationPoint>
+      </ul>
+    ),
+    accent: 'var(--color-accent)',
   },
   {
     icon: EyeOff,
@@ -122,9 +164,9 @@ export default function PrivacyPage() {
               <span className="gradient-text">Privacy Policy</span>
             </h1>
             <p className="text-lg mb-2" style={{ color: 'var(--color-muted)' }}>
-              Spendii is committed to protecting your privacy. Your data never leaves your device.
+              Spendii is committed to protecting your privacy. Your data stays on your device unless you turn on iCloud sync.
             </p>
-            <p className="text-sm" style={{ color: 'var(--color-muted)' }}>Last updated: October 2026</p>
+            <p className="text-sm" style={{ color: 'var(--color-muted)' }}>Last updated: December 2026</p>
           </div>
         </section>
 
@@ -151,7 +193,8 @@ export default function PrivacyPage() {
               return (
                 <div
                   key={section.title}
-                  className="rounded-2xl p-6 border transition-colors"
+                  id={section.id}
+                  className="rounded-2xl p-6 border transition-colors scroll-mt-24"
                   style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}
                 >
                   <div className="flex items-start gap-4">

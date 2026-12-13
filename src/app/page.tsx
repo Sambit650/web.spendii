@@ -2,6 +2,7 @@ import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { StatsSection } from '@/components/StatsSection';
 import { FeaturesGrid } from '@/components/FeaturesGrid';
+import { NearbyBuysSection } from '@/components/NearbyBuysSection';
 import { HowItWorks } from '@/components/HowItWorks';
 import { PrivacyBanner } from '@/components/PrivacyBanner';
 import { ThemeShowcase } from '@/components/ThemeShowcase';
@@ -17,6 +18,7 @@ export default function Home() {
         <Hero />
         <StatsSection />
         <FeaturesGrid />
+        <NearbyBuysSection />
         <HowItWorks />
         <PrivacyBanner />
         <ThemeShowcase />
