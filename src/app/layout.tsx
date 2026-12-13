@@ -9,18 +9,18 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Spendii - Snap, Track & Save',
+  title: 'Spendii - Snap, Track, Plan & Save',
   description: 'Your personal finance companion. Scan payment screenshots, track expenses, manage budgets, and save smarter with Spendii.',
   keywords: ['expense tracker', 'budget planner', 'personal finance', 'money manager', 'spending tracker', 'savings goals'],
   openGraph: {
-    title: 'Spendii - Snap, Track & Save',
+    title: 'Spendii - Snap, Track, Plan & Save',
     description: 'Your personal finance companion. Scan payment screenshots, track expenses, manage budgets, and save smarter.',
     type: 'website',
     images: [asset('/app-icon.png')],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Spendii - Snap, Track & Save',
+    title: 'Spendii - Snap, Track, Plan & Save',
     description: 'Your personal finance companion. Scan payment screenshots, track expenses, manage budgets, and save smarter.',
   },
   icons: {

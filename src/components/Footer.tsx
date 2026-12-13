@@ -18,7 +18,7 @@ export function Footer() {
               <span className="text-lg font-bold gradient-text">Spendii</span>
             </Link>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>
-              Snap, Track & Save. Your personal finance companion.
+              Snap, Track, Plan & Save. Your personal finance companion.
             </p>
           </div>
 

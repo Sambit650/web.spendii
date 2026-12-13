@@ -1,10 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import { AppStoreBadge } from './AppStoreBadge';
 import { GradientBlob } from './GradientBlob';
+import { PhoneMockup } from './PhoneMockup';
 import { useInView } from '@/hooks/useInView';
-import { asset } from '@/lib/asset';
 
 export function Hero() {
   const { ref, isInView } = useInView(0.2);
@@ -23,9 +22,9 @@ export function Hero() {
             Personal Finance Made Simple
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-            <span className="gradient-text">Snap, Track</span>
+            <span className="gradient-text">Snap, Track,</span>
             <br />
-            <span className="gradient-text">& Save</span>
+            <span className="gradient-text">Plan & Save.</span>
           </h1>
           <p className="text-lg mb-8 max-w-lg mx-auto lg:mx-0" style={{ color: 'var(--color-muted)' }}>
             Your personal finance companion that turns payment screenshots into spending insights. Track expenses, manage budgets, and save smarter.
@@ -36,22 +35,14 @@ export function Hero() {
           </div>
         </div>
 
-        {/* App icon visual */}
-        <div className="flex-shrink-0 relative">
-          <div className="relative animate-float">
-            <div
-              className="absolute inset-0 rounded-[40px] blur-2xl"
-              style={{ background: 'linear-gradient(135deg, var(--color-primary), var(--color-secondary))', opacity: 0.3 }}
-            />
-            <Image
-              src={asset('/app-icon.png')}
-              alt="Spendii App"
-              width={280}
-              height={280}
-              className="relative rounded-[40px] shadow-2xl"
-              priority
-            />
-          </div>
+        {/* Home dashboard */}
+        <div className="flex-shrink-0 animate-float">
+          <PhoneMockup
+            src="/screens/home.png"
+            alt="Spendii Home dashboard showing money left this month and recent payments"
+            priority
+            className="w-[240px] sm:w-[270px] lg:w-[300px]"
+          />
         </div>
       </div>
     </section>

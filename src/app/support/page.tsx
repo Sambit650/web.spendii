@@ -3,14 +3,16 @@ import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { GradientBlob } from '@/components/GradientBlob';
-import { HelpCircle, Camera, ShieldCheck, AlertCircle, Download, FileSpreadsheet, Trash2, Mail, MessageCircle, BookOpen, ArrowRight } from 'lucide-react';
+import { HelpCircle, Camera, ShieldCheck, AlertCircle, Download, FileSpreadsheet, Trash2, Mail, MessageCircle, BookOpen, ArrowRight, MapPinned, LocateFixed, Navigation, BellOff, type LucideIcon } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'App Support - Spendii',
   description: 'Get help with Spendii. FAQs, troubleshooting, and contact information.',
 };
 
-const faqs = [
+type Faq = { icon: LucideIcon; question: string; answer: string; color: string };
+
+const faqs: Faq[] = [
   {
     icon: Camera,
     question: 'How does screenshot scanning work?',
@@ -48,6 +50,53 @@ const faqs = [
     color: 'var(--color-warm)',
   },
 ];
+
+const nearbyBuysFaqs: Faq[] = [
+  {
+    icon: MapPinned,
+    question: 'What does Nearby Buys do?',
+    answer: "Plan a purchase, bill or paid service, pin the store, and Spendii reminds you when you're nearby, with what's left in that category or this month's budget. Tap Bought it on the reminder to log the expense, Remind me tomorrow to snooze it, or Dismiss plan if you've changed your mind.",
+    color: 'var(--color-accent)',
+  },
+  {
+    icon: LocateFixed,
+    question: 'Why does Nearby Buys ask for my location?',
+    answer: "To notice when you're near a store you pinned. Spendii uses iOS region monitoring on up to 20 pinned stores, not constant GPS tracking, and never uploads your location. You can still plan buys without location access; you just won't get nearby reminders. Precise Location needs to be on so Spendii can tell when you're close to a store.",
+    color: 'var(--color-secondary)',
+  },
+  {
+    icon: Navigation,
+    question: 'Should I choose \u201cAlways\u201d or \u201cWhile Using\u201d?',
+    answer: 'Choose Always if you want reminders while Spendii is closed: iOS only wakes Spendii near a pinned store when location is set to Always. With While Using, reminders only work while the app is open. iOS asks in two steps: tap \u201cAllow While Using App\u201d, then \u201cChange to Always Allow\u201d.',
+    color: 'var(--color-primary)',
+  },
+  {
+    icon: BellOff,
+    question: 'How do I turn off nearby reminders?',
+    answer: 'Open iPhone Settings \u2192 Spendii \u2192 Location and choose Never, or While Using the App to stop reminders while Spendii is closed. To stop reminders for one plan, mark it bought or dismiss it. Your planned buys stay in the app either way.',
+    color: 'var(--color-warm)',
+  },
+];
+
+function FaqCard({ faq }: { faq: Faq }) {
+  const Icon = faq.icon;
+  return (
+    <div
+      className="rounded-2xl p-6 border card-glow"
+      style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}
+    >
+      <div className="flex items-start gap-4">
+        <div className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${faq.color}15` }}>
+          <Icon className="w-5 h-5" style={{ color: faq.color }} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="text-sm font-semibold text-white mb-2">{faq.question}</h3>
+          <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>{faq.answer}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const quickLinks = [
   {
@@ -118,26 +167,28 @@ export default function SupportPage() {
           </div>
 
           <div className="space-y-4">
-            {faqs.map((faq) => {
-              const Icon = faq.icon;
-              return (
-                <div
-                  key={faq.question}
-                  className="rounded-2xl p-6 border card-glow"
-                  style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${faq.color}15` }}>
-                      <Icon className="w-5 h-5" style={{ color: faq.color }} />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-sm font-semibold text-white mb-2">{faq.question}</h3>
-                      <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)' }}>{faq.answer}</p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            {faqs.map((faq) => (
+              <FaqCard key={faq.question} faq={faq} />
+            ))}
+          </div>
+        </section>
+
+        {/* Nearby Buys FAQ */}
+        <section id="nearby-buys" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 scroll-mt-24">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(40,211,165,0.15)' }}>
+              <MapPinned className="w-5 h-5" style={{ color: 'var(--color-accent)' }} />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-white">Nearby Buys</h2>
+              <p className="text-xs" style={{ color: 'var(--color-muted)' }}>Reminders near the stores you pin, and how they use location</p>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {nearbyBuysFaqs.map((faq) => (
+              <FaqCard key={faq.question} faq={faq} />
+            ))}
           </div>
         </section>
 
