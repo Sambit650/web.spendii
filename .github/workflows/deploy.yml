@@ -57,7 +57,19 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: refs/tags/${{ steps.release.outputs.tag }}
+          fetch-depth: 0
           persist-credentials: false
+      # Anyone who can push could create a tag on unreviewed code, so only
+      # deploy tags whose commit has been merged into main.
+      - name: Check the release is on main
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          if ! git merge-base --is-ancestor "refs/tags/$TAG^{commit}" origin/main; then
+            echo "::error::$TAG points at a commit that is not on main. Only reviewed, merged code is deployed."
+            exit 1
+          fi
+          echo "$TAG is on main"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
